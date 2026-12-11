@@ -24,6 +24,30 @@
           "value": "本目标对应作者提问中的第一个基集大小情形，讨论任意无挠阿贝尔群及基集比源拟阵恰多一个元素的稀疏铺砌目标。经典和集下界与独立代表系判据给出肯定答案的数学论证，其形式化具有独立于已否证的等大情形的目标。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest allowed rank is one by Definition 1.3. The source ground set then has at least one element and the target at least two. More generally the target ground cardinality exceeds the rank, so its dual has positive rank. The natural-cardinality addition expresses the exact gap without truncated subtraction. Fin lengths other than the positive rank cannot satisfy the source basis premise.",
+        "correspondence": {
+          "conclusion": "The target demands that every ordered source basis admit an ordered target basis of the same length satisfying coordinatewise sum-exclusion from the entire source ground set. The existential target comes after the universal source enumeration.",
+          "correspondence": "All eight clauses below anchor the frozen manuscript to the literal Lean bytes. Finite rank and finite cardinality identify the natural and extended-natural quantities in Lean with the finite counts of the paper. The two size equations are equivalent because the target ground size is positive.",
+          "definitions": "The frozen definitions use finite loopless matroids whose ground sets are subsets of the additive group. Paving means independence of every ground subset of size one below the rank, sparse paving adds dual paving, and ordered bases are injective enumerations whose ranges are matroid bases.",
+          "hypotheses": "The Lean expression universally binds a torsion-free additive commutative group and finite loopless matroids of the same positive rank. It assumes paving of the target and its dual, the exact one-element ground cardinality gap, and zero absent from the target.",
+          "reviewer": "site-review-ahI_cuLtgwu14XJdLHKTu0txeiggLjj46_dtajj0JE8",
+          "scope": "This target records the authors’ explicit first alternative, with the full remaining hypotheses. The parent universal claim is equivalent to the conjunction of the first and second alternatives treated separately. The parent’s accepted equal-size counterexample leaves the independent first alternative undecided by that proof. No new question number or claim of historical priority is invented.",
+          "source_statement": "Question 2.7, page 5 of arXiv version 2202.07719v3, explicitly lists a target with exactly one more ground element as its first alternative. The frozen text states that alternative and uses Section 1.2 and Definition 1.3 on page 2 for the standing conventions."
+        },
+        "dependencies": "The frozen target imports Mathlib only. The formal goal requires the full positive matching conclusion or its negation. The fixed upstream result settles the larger disjunctive question using equal sizes. The implementation handoff explains an affirmative mathematical route using the paper’s cited Bonin, Rado and Kneser results, but no fixed applicable formal declaration or verified solution file is supplied. Final elaboration and proof verification remain server-side.",
+        "domains": "The quantification is over arbitrary additive torsion-free commutative groups of Lean type Type and matroids on their elements, with finite ground sets even when the group is infinite. Source and target bases have positive common finite rank, and ground sets need not be equal or disjoint.",
+        "evidence": {
+          "audit_sha256": "e5cb308b0d9a32c1eb110981945c6eeae89f23b29f80a2ac73f4b99cb54e847c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a3d63197b7c9f4b83ba4d022691dba17e041ead58c55cb0c56507efc1faebdd7"
+        },
+        "nonvacuity": "Consider the additive integer group, the rank-one uniform source on the singleton containing one, and the rank-one uniform target on the two elements two and three. They satisfy finiteness, looplessness, equal positive rank, sparse paving, exact size gap and exclusion of zero. The single source basis is realized and can be matched to a target singleton.",
+        "preparer": "site-publication-dd93c789197045b5c79164677ae5a736f7251605",
+        "reviewer": "site-review-ahI_cuLtgwu14XJdLHKTu0txeiggLjj46_dtajj0JE8",
+        "source_sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568",
+        "target_digest": "1d6a4f201f3d0ffa3ce010bb96fa5b3b40c806fb719d4a865d543798441373ba"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi",
@@ -35,7 +59,7 @@
         "revision": "dd93c789197045b5c79164677ae5a736f7251605",
         "sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d6a4f201f3d0ffa3ce010bb96fa5b3b40c806fb719d4a865d543798441373ba"
     }
   }
