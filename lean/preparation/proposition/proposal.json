@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be a torsion-free abelian group,",
+      "id": "group",
+      "lean_fragment": "∀ (G : Type) [AddCommGroup G] [IsAddTorsionFree G] (M N : Matroid G),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid over $G$ has a finite ground set $E(M)\\subseteq G$. A matroid is loopless if each ground element belongs to a basis.",
+      "id": "finite_loopless_ground_sets",
+      "lean_fragment": "M.Finite → N.Finite → M.Loopless → N.Loopless →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "of the same positive rank $n$.",
+      "id": "common_positive_rank",
+      "lean_fragment": "0 < M.eRank → M.eRank = N.eRank →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A rank-$r$ matroid $P$ is paving if every $(r-1)$-element subset of $E(P)$ is independent. It is sparse paving if both $P$ and its dual $P^*$ are paving, where the dual bases are the complements in $E(P)$ of the bases of $P$.",
+      "id": "sparse_paving_target",
+      "lean_fragment": "((∀ X ⊆ N.E, X.encard + 1 = N.eRank → N.Indep X) ∧\n   (∀ X ⊆ (N✶).E, X.encard + 1 = (N✶).eRank → (N✶).Indep X)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|E(M)|+1=|E(N)|.$$\nIs $M$ matched to $N$?",
+      "id": "one_element_gap",
+      "lean_fragment": "M.E.ncard + 1 = N.E.ncard →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $N$ is sparse paving, $0\\notin E(N)$, and",
+      "id": "zero_exclusion",
+      "lean_fragment": "(0 : G) ∉ N.E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In other words, must every ordered basis $(a_1,\\ldots,a_n)$ of $M$ admit an ordered basis $(b_1,\\ldots,b_n)$ of $N$ satisfying",
+      "id": "ordered_basis_quantifiers",
+      "lean_fragment": "∀ k : ℕ, ∀ a : Fin k → G,\n    Function.Injective a → M.IsBase (Set.range a) →\n    ∃ b : Fin k → G,\n      Function.Injective b ∧ N.IsBase (Set.range b) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a_i+b_i\\notin E(M)\\qquad(1\\le i\\le n)?$$",
+      "id": "pointwise_source_ground_avoidance",
+      "lean_fragment": "∀ i, a i + b i ∉ M.E",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dd93c789197045b5c79164677ae5a736f7251605",
+  "reading": {
+    "en": {
+      "contribution": "The formal target records the first cardinality alternative of Question 2.7 with the source conventions and matching definition. It asks for a target basis for every ordered source basis, with every coordinatewise sum outside the whole source ground set. The implementation handoff contains an affirmative mathematical argument for this case. A corresponding fixed formal proof remains to be supplied and verified.",
+      "credit": "Mohsen Aliabadi and Shira Zerbib posed the original question in Matchings in matroids over abelian groups, arXiv version 3 dated 13 February 2024, page 5, with definitions on page 2. The handoff argument uses the sparse paving characterization credited to Bonin, Rado’s independent transversal theorem and Kneser’s addition theorem as presented on pages 8, 9 and 12. The existing Trureturing disproof of the full question uses equal ground-set sizes.",
+      "motivation": "Aliabadi and Zerbib ask when the bases of a finite matroid over a torsion-free abelian group can be matched to bases of a sparse paving matroid. Their question lists two possible ground-set sizes. This target isolates the case where the target has exactly one additional ground element, which remains independent of the counterexample for equal sizes.",
+      "statement": "Let $G$ be a torsion-free abelian group, and let $M$ and $N$ be finite loopless matroids over $G$ of the same positive rank $n$. Suppose that $N$ is sparse paving, $0\\notin E(N)$, and\n$$|E(M)|+1=|E(N)|.$$\nIs $M$ matched to $N$? In other words, must every ordered basis $(a_1,\\ldots,a_n)$ of $M$ admit an ordered basis $(b_1,\\ldots,b_n)$ of $N$ satisfying\n$$a_i+b_i\\notin E(M)\\qquad(1\\le i\\le n)?$$\nThis is the first cardinality alternative in Question 2.7 of Aliabadi and Zerbib.",
+      "title": "Matching to a sparse paving matroid with one additional ground element"
+    },
+    "zh": {
+      "contribution": "形式化目标完整保留问题二点七第一个基集大小情形的通篇约定和拟阵匹配定义。每个有序源基都须存在一个有序目标基，使逐项和避开整个源基集。实现交接载有这一情形的肯定数学论证，对应的固定形式化证明和验证回执仍待提供。",
+      "credit": "原题由 Mohsen Aliabadi 和 Shira Zerbib 在论文 Matchings in matroids over abelian groups 的二零二四年二月十三日第三版预印本第五页提出，定义见第二页。交接中的论证使用第八页归于 Bonin 的稀疏铺砌刻画、第九页 Rado 的独立代表系定理以及第十二页 Kneser 的加法定理。Trureturing 对完整问题的已有否证采用等大基集。",
+      "motivation": "Mohsen Aliabadi 与 Shira Zerbib 研究无挠阿贝尔群上有限拟阵的基何时可与稀疏铺砌拟阵的基匹配。原问题明确列出两种基集大小情形。本题单独保留目标基集恰多一个元素的情形，其答案有独立于等大情形反例的意义。",
+      "statement": "设 $G$ 是无挠阿贝尔群，$M$ 与 $N$ 是 $G$ 上同为正秩 $n$ 的有限无自环拟阵。假设 $N$ 是稀疏铺砌拟阵，$0\\notin E(N)$，且\n$$|E(M)|+1=|E(N)|.$$\n问 $M$ 是否可匹配到 $N$？也就是说，$M$ 的每一个有序基 $(a_1,\\ldots,a_n)$ 是否都存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得\n$$a_i+b_i\\notin E(M)\\qquad(1\\le i\\le n)?$$\n这是 Aliabadi 与 Zerbib 的问题 2.7 中第一个基集大小情形。",
+      "title": "目标稀疏铺砌拟阵的基集多一个元素时的匹配问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011627-9244-AliabadiZerbibSparsePavingMatchingOneElementGap",
+  "review_scope": {
+    "boundary_cases": "The smallest allowed rank is one by Definition 1.3. The source ground set then has at least one element and the target at least two. More generally the target ground cardinality exceeds the rank, so its dual has positive rank. The natural-cardinality addition expresses the exact gap without truncated subtraction. Fin lengths other than the positive rank cannot satisfy the source basis premise.",
+    "correspondence": {
+      "conclusion": "The target demands that every ordered source basis admit an ordered target basis of the same length satisfying coordinatewise sum-exclusion from the entire source ground set. The existential target comes after the universal source enumeration.",
+      "correspondence": "All eight clauses below anchor the frozen manuscript to the literal Lean bytes. Finite rank and finite cardinality identify the natural and extended-natural quantities in Lean with the finite counts of the paper. The two size equations are equivalent because the target ground size is positive.",
+      "definitions": "The frozen definitions use finite loopless matroids whose ground sets are subsets of the additive group. Paving means independence of every ground subset of size one below the rank, sparse paving adds dual paving, and ordered bases are injective enumerations whose ranges are matroid bases.",
+      "hypotheses": "The Lean expression universally binds a torsion-free additive commutative group and finite loopless matroids of the same positive rank. It assumes paving of the target and its dual, the exact one-element ground cardinality gap, and zero absent from the target.",
+      "reviewer": "site-review-ahI_cuLtgwu14XJdLHKTu0txeiggLjj46_dtajj0JE8",
+      "scope": "This target records the authors’ explicit first alternative, with the full remaining hypotheses. The parent universal claim is equivalent to the conjunction of the first and second alternatives treated separately. The parent’s accepted equal-size counterexample leaves the independent first alternative undecided by that proof. No new question number or claim of historical priority is invented.",
+      "source_statement": "Question 2.7, page 5 of arXiv version 2202.07719v3, explicitly lists a target with exactly one more ground element as its first alternative. The frozen text states that alternative and uses Section 1.2 and Definition 1.3 on page 2 for the standing conventions."
+    },
+    "dependencies": "The frozen target imports Mathlib only. The formal goal requires the full positive matching conclusion or its negation. The fixed upstream result settles the larger disjunctive question using equal sizes. The implementation handoff explains an affirmative mathematical route using the paper’s cited Bonin, Rado and Kneser results, but no fixed applicable formal declaration or verified solution file is supplied. Final elaboration and proof verification remain server-side.",
+    "domains": "The quantification is over arbitrary additive torsion-free commutative groups of Lean type Type and matroids on their elements, with finite ground sets even when the group is infinite. Source and target bases have positive common finite rank, and ground sets need not be equal or disjoint.",
+    "nonvacuity": "Consider the additive integer group, the rank-one uniform source on the singleton containing one, and the rank-one uniform target on the two elements two and three. They satisfy finiteness, looplessness, equal positive rank, sparse paving, exact size gap and exclusion of zero. The single source basis is realized and can be matched to a target singleton.",
+    "preparer": "site-publication-dd93c789197045b5c79164677ae5a736f7251605",
+    "reviewer": "site-review-ahI_cuLtgwu14XJdLHKTu0txeiggLjj46_dtajj0JE8",
+    "source_sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568",
+    "target_digest": "1d6a4f201f3d0ffa3ce010bb96fa5b3b40c806fb719d4a865d543798441373ba"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi",
+      "Shira Zerbib"
+    ],
+    "locator": "Matchings in matroids over abelian groups, arXiv version 2202.07719v3, page 5, Question 2.7, first cardinality alternative. Standing conventions and Definition 1.3 on page 2.",
+    "path": "README.md",
+    "prior_credit": "Aliabadi and Zerbib posed this case explicitly in Question 2.7. The fixed team refutation of their full question uses equal ground-set sizes. During the source audit, an affirmative mathematical argument for the one-element gap was derived using the classical theorems of Rado and Kneser together with the sparse paving characterization attributed in the paper to Bonin. A fixed formal proof for this branch has yet to be established in the supplied evidence.",
+    "revision": "dd93c789197045b5c79164677ae5a736f7251605",
+    "sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568"
+  },
+  "source_digest": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568",
+  "sources": {
+    "README.md": {
+      "sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (G : Type) [AddCommGroup G] [IsAddTorsionFree G] (M N : Matroid G),\n  M.Finite → N.Finite → M.Loopless → N.Loopless →\n  0 < M.eRank → M.eRank = N.eRank →\n  ((∀ X ⊆ N.E, X.encard + 1 = N.eRank → N.Indep X) ∧\n   (∀ X ⊆ (N✶).E, X.encard + 1 = (N✶).eRank → (N✶).Indep X)) →\n  M.E.ncard + 1 = N.E.ncard → (0 : G) ∉ N.E →\n  ∀ k : ℕ, ∀ a : Fin k → G,\n    Function.Injective a → M.IsBase (Set.range a) →\n    ∃ b : Fin k → G,\n      Function.Injective b ∧ N.IsBase (Set.range b) ∧\n      ∀ i, a i + b i ∉ M.E\n)\n",
+    "state": "preparing",
+    "target_digest": "1d6a4f201f3d0ffa3ce010bb96fa5b3b40c806fb719d4a865d543798441373ba"
+  },
+  "target_id": "proposition"
+}
