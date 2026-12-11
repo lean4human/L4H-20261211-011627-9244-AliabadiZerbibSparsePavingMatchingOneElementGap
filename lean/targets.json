@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011627-9244-AliabadiZerbibSparsePavingMatchingOneElementGap",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be a torsion-free abelian group, and let $M$ and $N$ be finite loopless matroids over $G$ of the same positive rank $n$. Suppose that $N$ is sparse paving, $0\\notin E(N)$, and\n$$|E(M)|+1=|E(N)|.$$\nIs $M$ matched to $N$? In other words, must every ordered basis $(a_1,\\ldots,a_n)$ of $M$ admit an ordered basis $(b_1,\\ldots,b_n)$ of $N$ satisfying\n$$a_i+b_i\\notin E(M)\\qquad(1\\le i\\le n)?$$\nThis is the first cardinality alternative in Question 2.7 of Aliabadi and Zerbib.",
+          "title": "Matching to a sparse paving matroid with one additional ground element",
+          "value": "This target isolates the first cardinality alternative in the authors' question. It concerns arbitrary torsion-free abelian groups and sparse paving targets with exactly one more ground element than the source. The classical sumset bound and the independent transversal criterion give an affirmative mathematical argument, whose formalization is a separate target from the refuted equal-size case."
+        },
+        "zh": {
+          "statement": "设 $G$ 是无挠阿贝尔群，$M$ 与 $N$ 是 $G$ 上同为正秩 $n$ 的有限无自环拟阵。假设 $N$ 是稀疏铺砌拟阵，$0\\notin E(N)$，且\n$$|E(M)|+1=|E(N)|.$$\n问 $M$ 是否可匹配到 $N$？也就是说，$M$ 的每一个有序基 $(a_1,\\ldots,a_n)$ 是否都存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得\n$$a_i+b_i\\notin E(M)\\qquad(1\\le i\\le n)?$$\n这是 Aliabadi 与 Zerbib 的问题 2.7 中第一个基集大小情形。",
+          "title": "目标稀疏铺砌拟阵的基集多一个元素时的匹配问题",
+          "value": "本目标对应作者提问中的第一个基集大小情形，讨论任意无挠阿贝尔群及基集比源拟阵恰多一个元素的稀疏铺砌目标。经典和集下界与独立代表系判据给出肯定答案的数学论证，其形式化具有独立于已否证的等大情形的目标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi",
+          "Shira Zerbib"
+        ],
+        "locator": "Matchings in matroids over abelian groups, arXiv version 2202.07719v3, page 5, Question 2.7, first cardinality alternative. Standing conventions and Definition 1.3 on page 2.",
+        "path": "README.md",
+        "prior_credit": "Aliabadi and Zerbib posed this case explicitly in Question 2.7. The fixed team refutation of their full question uses equal ground-set sizes. During the source audit, an affirmative mathematical argument for the one-element gap was derived using the classical theorems of Rado and Kneser together with the sparse paving characterization attributed in the paper to Bonin. A fixed formal proof for this branch has yet to be established in the supplied evidence.",
+        "revision": "dd93c789197045b5c79164677ae5a736f7251605",
+        "sha256": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568"
+      },
+      "state": "preparing",
+      "target_digest": "1d6a4f201f3d0ffa3ce010bb96fa5b3b40c806fb719d4a865d543798441373ba"
+    }
+  }
 }
