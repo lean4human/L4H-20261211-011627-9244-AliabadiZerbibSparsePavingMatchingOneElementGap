@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The group can be infinite or trivial. The trivial group admits no pair with the positive rank, two ground cardinalities and zero exclusion required here.",
+      "clause": "group",
+      "conclusion": "The matching condition uses the operation of this quantified group and is asserted for every pair meeting the remaining hypotheses.",
+      "definitions": "The additive commutative group class supplies addition and zero. The additive torsion-free class corresponds to the positive integer multiple condition in the assumptions.",
+      "dependencies": "Section 1.2 fixes additive group conventions. The group class in Mathlib is the assumed mathematical structure. Its use requires no external matching theorem.",
+      "hypotheses": "Both group properties are assumed for the same group that contains the two matroid ground sets. There is no assumption of finite group order, cyclicity or an ambient field.",
+      "nonvacuity": "The additive group of integers is torsion-free and supports the example of uniform rank-one matroids on the sets consisting of one and of two and three, respectively.",
+      "quantifiers": "The external question quantifies over arbitrary torsion-free abelian groups, and the group type and its class instances are universally bound before the matroids.",
+      "scope_and_credit": "The torsion-free group restriction is directly in Aliabadi and Zerbib’s Question 2.7 on page 5 of arXiv version 3. Prime-order cyclic groups belong to their separate Question 2.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive ranks imply nonempty ground sets. Looplessness does not impose that the ground sets are disjoint, coloopless or that the source excludes zero.",
+      "clause": "finite_loopless_ground_sets",
+      "conclusion": "The ground sets are the domains from which the bases are chosen, and the final forbidden set is the entire source ground set even if the source basis is a proper subset.",
+      "definitions": "A Mathlib matroid on G has its ground set contained in G by its type. Finite expresses ground-set finiteness and Loopless states the absence of loops, equivalently that every ground element lies in a basis.",
+      "dependencies": "The mathematical meanings are given on pages 2 and 8. Mathlib’s Matroid, Finite, Loopless and IsBase predicates encode these conventions directly.",
+      "hypotheses": "The paper defines finite matroids in Section 1.2 and explicitly assumes looplessness again on page 8. All these conditions are retained for each of the two matroids.",
+      "nonvacuity": "A rank-one uniform matroid on a singleton is finite and loopless, as is a rank-one uniform matroid on a two-element ground set. These supply valid source and target in the integer group.",
+      "quantifiers": "For every group and every pair of matroids, all four implications require finite and loopless source and target before any matching claim is made.",
+      "scope_and_credit": "Finite loopless matroids are the standing convention of Aliabadi and Zerbib, not a new restriction introduced to select a convenient counterexample or a matching proof.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero is excluded by Definition 1.3. Rank one is allowed, and the target cannot be free on its entire ground set under the additional one-element cardinality gap.",
+      "clause": "common_positive_rank",
+      "conclusion": "Every injective source enumeration with range a basis necessarily has cardinality equal to this common rank. The target basis enumeration has the same index type.",
+      "definitions": "The extended natural rank is a finite natural rank under the two finiteness hypotheses. Positivity and equality are consequently the same as the paper’s common positive integer rank.",
+      "dependencies": "This correspondence uses the cardinality of a finite matroid basis and Mathlib’s extended natural rank. It does not presume a proof of matchability.",
+      "hypotheses": "The positive rank of the target follows from the stated equality with the positive source rank. Definition 1.3 explicitly requires the two ranks to equal a positive integer.",
+      "nonvacuity": "Both of the uniform matroids on the one-element and two-element integer ground sets can have rank one, giving a positive common rank without further assumptions.",
+      "quantifiers": "Both matroids are arbitrary and their ranks must be equal with the source rank positive. The common rank is determined by them rather than by a predetermined constant.",
+      "scope_and_credit": "The positivity omitted from the shorthand of Question 2.7 is explicit in the same paper’s Definition 1.3 on page 2. The rank condition is identical to the parent claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At rank one the paving test includes the empty subset. The dual test uses its own rank, not the primal rank. The finite one-element gap excludes a rank-zero dual.",
+      "clause": "sparse_paving_target",
+      "conclusion": "Both conjuncts are premises and the desired conclusion still requires an actual target basis. Independence or paving alone is insufficient to express the asked basis matching.",
+      "definitions": "The first conjunct is paving of N and the second is paving of its Mathlib dual, whose bases are complementary to target bases within the same ground set.",
+      "dependencies": "Section 1.2 on page 2 defines paving and sparse paving using matroid duality. The frozen formula is also the direct expansion of the fixed upstream IsPaving and IsSparsePaving definitions.",
+      "hypotheses": "Sparse paving is imposed solely on the target. Its rank is positive and finite, and its dual rank is positive and finite because its ground cardinality exceeds the common rank by at least one.",
+      "nonvacuity": "The rank-one uniform matroid on two integers is sparse paving since its dual is also rank-one uniform. Its ground can be chosen to exclude zero.",
+      "quantifiers": "The two universally quantified ground subsets range respectively over all subsets of the target ground and the dual target ground, tested at the appropriate rank minus one.",
+      "scope_and_credit": "This is Aliabadi and Zerbib’s target hypothesis in Question 2.7. No regularity, representability, paving of the source or uniformity of the target is added.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source ground cardinality is at least the common positive rank. Hence the target ground cardinality is at least two and natural subtraction would have no underflow here.",
+      "clause": "one_element_gap",
+      "conclusion": "The consequent is the positive matching assertion for every qualifying pair with this cardinality equality. It can be settled independently of the equal-cardinality branch.",
+      "definitions": "Set.ncard is the natural cardinality of a finite ground set. Adding one to the source cardinality is equivalent to subtracting one from the positive target cardinality.",
+      "dependencies": "Finiteness is essential to interpreting ncard as the literal integer cardinality. The fixed parent claim uses this exact equality as its left disjunct.",
+      "hypotheses": "All other premises of Question 2.7 remain in force. The target has exactly one more ground element and no larger gap or equal cardinality is admitted.",
+      "nonvacuity": "A source rank-one uniform matroid on the singleton containing one and target rank-one uniform matroid on the set containing two and three have ground sizes one and two.",
+      "quantifiers": "The cardinality equality must hold for each pair of finite matroids under consideration. It selects exactly the first of the two alternatives written in Question 2.7.",
+      "scope_and_credit": "Page 5 of the original paper explicitly contains this first cardinality alternative. The fixed Trureturing refutation uses the second disjunct and does not settle the selected case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A target basis can contain any ground element other than zero. A source basis may contain zero provided that the matroid conditions permit it.",
+      "clause": "zero_exclusion",
+      "conclusion": "The final matching clause concerns sums outside the source ground set for all coordinates. This is a separate role from the exclusion of target zero.",
+      "definitions": "The symbol zero is the identity for the same additive commutative group. The membership test is on N.E, the target ground set.",
+      "dependencies": "The identity and set membership are supplied by Mathlib’s additive group and Matroid structures. The source is the last hypothesis of Question 2.7.",
+      "hypotheses": "The zero-exclusion premise is precisely the one in Question 2.7. No zero-exclusion condition is placed on the source ground set.",
+      "nonvacuity": "The integer-set example with target ground set consisting of two and three satisfies zero exclusion, both finiteness conditions, positive common rank and the exact size gap.",
+      "quantifiers": "For every qualifying matroid pair the zero element of the common group is required to be outside the target ground set.",
+      "scope_and_credit": "The target zero condition is retained exactly from Aliabadi and Zerbib. It does not import a requirement about symmetric matching or about source ground-set zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For length zero the source basis premise cannot hold at positive rank. Lengths different from the common rank also fail that premise, so the universal length does not create new obligations.",
+      "clause": "ordered_basis_quantifiers",
+      "conclusion": "The existential target enumeration may vary with the ordered source basis. Its range is a target basis, not merely an independent subset or an arbitrary subset of the correct size.",
+      "definitions": "An ordered basis is represented by an injective function from Fin k to the group with range a Mathlib IsBase set. The same index type enumerates the target basis.",
+      "dependencies": "Definition 1.3 parts 1 and 2 on page 2 gives the ordered bases and the universal-existential condition. Mathlib’s IsBase ensures rank cardinality and containment.",
+      "hypotheses": "The equal positive rank and finite ground hypotheses force any permitted source enumeration’s length to equal the common rank. Injectivity and IsBase express distinct elements and actual bases.",
+      "nonvacuity": "The integer rank-one example has a source basis with one element, and both singleton subsets of the target are target bases. Thus the antecedents of the enumeration implication can be realized.",
+      "quantifiers": "For every natural length and every injective source enumeration whose range is a source basis, the existential target enumeration occurs inside those universal quantifiers.",
+      "scope_and_credit": "The quantifier order reproduces the authors’ matching definition and the fixed upstream IsMatchedTo. The target is the asked positive assertion for the first size alternative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For rank one precisely one coordinate is tested. Every permitted positive rank is covered and no arbitrary disjointness condition on the two ground sets is required.",
+      "clause": "pointwise_source_ground_avoidance",
+      "conclusion": "Every coordinatewise sum must be outside the whole M.E. Avoidance of only the enumerated source basis, avoidance of N.E, or just one pair of coordinates would be weaker or different.",
+      "definitions": "The paired terms use addition in G. Fin k represents indices from zero through k minus one instead of the paper’s one through n, with matching positions preserved.",
+      "dependencies": "Definition 1.3 part 1 supplies precisely this relation. The fragment is also the expansion of the fixed upstream BasesMatched definition.",
+      "hypotheses": "The source and target enumerations are injective and their ranges are bases of their respective matroids. The avoidance condition is tested on one selected target basis for each source basis.",
+      "nonvacuity": "In the rank-one integer example the source element one can be paired with target element two, whose sum is three and is outside the singleton source ground set.",
+      "quantifiers": "The universal index quantifier is inside the single existential target basis, so every coordinate of that same target enumeration must satisfy the avoidance condition.",
+      "scope_and_credit": "The positive existence condition is the authors’ original question. The accepted negation of the parent disjunction does not constitute a negation of this restricted assertion.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a3d63197b7c9f4b83ba4d022691dba17e041ead58c55cb0c56507efc1faebdd7",
+  "repository": "lean4human/L4H-20261211-011627-9244-AliabadiZerbibSparsePavingMatchingOneElementGap",
+  "reviewer_operation": "site-review-ahI_cuLtgwu14XJdLHKTu0txeiggLjj46_dtajj0JE8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I independently read the fixed source PDF, specifically Section 1.2 and Definition 1.3 on page 2, the wording and context of Questions 2.2, 2.7 and 2.8 on pages 4 and 5, and the repeated loopless convention on page 8. The manuscript explicitly selects the first cardinality alternative of Question 2.7 and does not claim to encode both alternatives. Its finite loopless conventions, common positive rank, target and dual paving conditions, exact ground-cardinality equality, zero exclusion, universal ordered source basis, existential ordered target basis and coordinatewise exclusion from the whole source ground set are all anchored below to continuous fragments of the frozen Target.lean. The actually submitted English and Chinese statement and assumptions were decoded, compared with the publication readback and checked occurrence by occurrence against the same-revision KaTeX evidence. The frozen English mathematics matches its request verbatim. The previous full-question disproof, with equal ground cardinality, is credited without attributing a resolution of this branch to that declaration. All the source obligations of the selected original alternative are included.",
+  "source_digest": "680056ac5b77be679498ee1a48c0c15ad409a0a243388019c46e83b7d776d568",
+  "target_id": "proposition"
+}
